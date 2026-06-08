@@ -1,0 +1,35 @@
+type Query {
+    room(roomId: ID!): Room
+    leaderboard(roomId: ID!): [LeaderboardEntry!]!
+}
+
+type Mutation {
+    registerPlayer(username: String!): Player!
+    createRoom(hostId: ID!, quizId: ID!): Room!
+}
+
+type Room {
+    roomId: ID!
+    joinCode: String!
+    status: String!
+    players: [Player!]!
+    currentQuestion: QuestionView
+}
+
+type Player {
+    id: ID!
+    username: String!
+    score: Int
+}
+
+type QuestionView {
+    text: String!
+    options: [String!]!
+    timeLimit: Int!
+}
+
+type LeaderboardEntry {
+    rank: Int!
+    username: String!
+    score: Int!
+}
